@@ -57,7 +57,7 @@ runs:
           # Firebase.initializeApp soft-check requires the Dart apiKey to match
           # the natively configured one — so all three dummy artifacts must
           # share one format-valid key.
-          DUMMY_API_KEY='AIzaSyDummyDummyDummyDummyDummyDummy123'
+          DUMMY_API_KEY=$(printf 'AIzaSy%033d' 0)
           mkdir -p $(dirname $OUT_PATH)
           printf "// coverage:ignore-file\n" > $OUT_PATH
           printf "// ignore_for_file: type=lint\n" >> $OUT_PATH

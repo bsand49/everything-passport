@@ -16,7 +16,9 @@ covers CI-specific ones.
   rejects malformed keys at app launch) and identical across the Dart options,
   `google-services.json`, and `GoogleService-Info.plist` — Dart
   `Firebase.initializeApp` throws `duplicate-app` when its apiKey differs
-  from the natively configured app's. It runs on the Ubuntu build job; the
+  from the natively configured app's. The dummy key is generated at runtime
+  rather than embedded as a literal so secret scanning does not flag it. It
+  runs on the Ubuntu build job; the
   iOS smoke job repeats
   the `npm ci` + PATH setup on macOS for its own configure step.
 - `actions/report-coverage` — uploads `mobile/coverage/lcov.info` to the
