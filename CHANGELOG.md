@@ -103,6 +103,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     existing Android emulator smoke test.
   - `configure-firebase` now also generates a dummy
     `GoogleService-Info.plist` for builds without Firebase secrets.
+  - `configure-firebase` now generates its dummy Firebase `apiKey` at runtime
+    instead of embedding a literal, avoiding a public-repo secret-scanning
+    false positive.
   - `rules-tests.yml` branch filter normalized to `main`, now runs on every
     PR so its required status check always reports, and gained a `push`
     trigger for post-merge validation.
