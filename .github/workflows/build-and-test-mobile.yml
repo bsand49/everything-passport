@@ -251,6 +251,12 @@ jobs:
             --yes
           rm -f "$RUNNER_TEMP/service-account.json"
 
+      - name: Resolve Swift package dependencies
+        run: >-
+          xcodebuild -resolvePackageDependencies
+          -workspace ios/Runner.xcworkspace
+          -scheme Runner
+
       - name: Select and boot iOS simulator
         id: simulator
         run: |

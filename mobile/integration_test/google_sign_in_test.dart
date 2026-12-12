@@ -28,7 +28,7 @@ void main() {
   late AuthService authService;
 
   setUp(() {
-    mockAuth = MockFirebaseAuth();
+    mockAuth = MockFirebaseAuth(mockUser: MockUserWithNoPhoto());
     fakeGoogleSignIn = FakeGoogleSignIn();
     fakeProfileService = FakeUserProfileService();
     authService = AuthService(auth: mockAuth, googleSignIn: fakeGoogleSignIn);
