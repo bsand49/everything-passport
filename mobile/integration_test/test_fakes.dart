@@ -1,9 +1,16 @@
+import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 // Shared fakes for the mock-backed integration tests. google_sign_in_mocks is
 // not used because its account fake does not implement the v7
 // `authorizationClient` API that AuthService.signInWithGoogle relies on.
+
+// ignore: must_be_immutable
+class MockUserWithNoPhoto extends MockUser {
+  @override
+  String? get photoURL => null;
+}
 
 class FakeGoogleSignInAuthorizationClient extends Fake
     implements GoogleSignInAuthorizationClient {

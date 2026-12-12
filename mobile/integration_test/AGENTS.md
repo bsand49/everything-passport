@@ -18,8 +18,8 @@ unit/widget run, which only covers `test/`.
   `AuthWrapper` routing matrix (complete profile → home, missing/incomplete
   profile → onboarding), using the same mocked-plugin-layer approach.
 - `test_fakes.dart` — shared `GoogleSignIn`/account/authorization-client
-  fakes used by the mock-backed tests; not a `*_test.dart` file, so
-  `flutter test` does not run it directly.
+  fakes plus `MockUserWithNoPhoto`, used by the mock-backed tests; not a
+  `*_test.dart` file, so `flutter test` does not run it directly.
 
 ## Conventions
 
@@ -41,6 +41,10 @@ unit/widget run, which only covers `test/`.
   service relies on. Keep or extend the fakes in `test_fakes.dart` instead
   of adding generated mocks (which would require `build_runner` in the CI
   smoke jobs).
+- Construct `MockFirebaseAuth` with `MockUserWithNoPhoto` in widget-level
+  integration tests. `firebase_auth_mocks` otherwise falls back to a live
+  Imgur `photoURL`, making onboarding coverage dependent on third-party
+  network access.
 - Driving the real native Google account picker is out of scope for
   `flutter test` — it is manual/Maestro territory tracked in #64. Keep
   widget-level tests on the mocked plugin layer.

@@ -68,4 +68,7 @@ covers CI-specific ones.
   require an always-run gate job that self-skips on non-mobile changes; that
   mechanism is deferred unless the smoke jobs prove flaky enough to need it.
 - **iOS smoke runner**: `macos-latest`. The static `ios/Flutter/` templates
-  must be tracked in git — see `mobile/AGENTS.md` platform notes.
+  must be tracked in git — see `mobile/AGENTS.md` platform notes. The job
+  explicitly resolves SwiftPM packages before `flutter test` because cold
+  runners otherwise spend Flutter's one-minute Xcode build-settings timeout
+  fetching the package graph.
