@@ -7,8 +7,8 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
-    "firebase-tools": "^15.38.1",
-    "lefthook": "^2.3.2"
+    "firebase-tools": "^15.40.0",
+    "lefthook": "^2.3.3"
   },
   "overrides": {
     "tar": "^8.0.2",
