@@ -14,12 +14,15 @@ unit/widget run, which only covers `test/`.
   `MockFirebaseAuth` (`firebase_auth_mocks`) and the shared `GoogleSignIn`
   fakes, plus the service fakes from `test/test_helper.dart`. No Firebase
   initialization or `SERVER_CLIENT_ID` is required for these tests.
-- `auth_flow_test.dart` — email/password sign-in round trip and the
+- `auth_flow_test.dart` — email/password sign-in round trip, the
   `AuthWrapper` routing matrix (complete profile → home, missing/incomplete
-  profile → onboarding), using the same mocked-plugin-layer approach.
+  profile → onboarding), sign-up/unverified sign-in verification banner
+  (resend + cooldown), and the settings sign-out round trip, using the same
+  mocked-plugin-layer approach.
 - `test_fakes.dart` — shared `GoogleSignIn`/account/authorization-client
-  fakes plus `MockUserWithNoPhoto`, used by the mock-backed tests; not a
-  `*_test.dart` file, so `flutter test` does not run it directly.
+  fakes plus `MockUserWithNoPhoto` and `MockFirebaseAuthWithNoPhoto`, used by
+  the mock-backed tests; not a `*_test.dart` file, so `flutter test` does not
+  run it directly.
 
 ## Conventions
 
