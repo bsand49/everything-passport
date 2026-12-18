@@ -19,6 +19,11 @@ unit/widget run, which only covers `test/`.
   profile → onboarding), sign-up/unverified sign-in verification banner
   (resend + cooldown), and the settings sign-out round trip, using the same
   mocked-plugin-layer approach.
+- `all_tests.dart` — single CI entrypoint aggregating every `*_test.dart`
+  suite into one native build and device launch. Named without the
+  `_test.dart` suffix so `flutter test integration_test/` does not
+  double-run suites; register new `*_test.dart` files here so CI smoke jobs
+  pick them up.
 - `test_fakes.dart` — shared `GoogleSignIn`/account/authorization-client
   fakes plus `MockUserWithNoPhoto` and `MockFirebaseAuthWithNoPhoto`, used by
   the mock-backed tests; not a `*_test.dart` file, so `flutter test` does not
@@ -36,7 +41,8 @@ unit/widget run, which only covers `test/`.
   ```
 
   The dart-defines are only needed by `app_test.dart`; the directory target
-  runs both files.
+  runs all `*_test.dart` files (CI runs `integration_test/all_tests.dart`
+  to avoid rebuilding once per file).
 - Reuse the fakes in `test/test_helper.dart` via the relative import
   `../test/test_helper.dart` rather than duplicating them.
 - `google_sign_in_mocks` cannot cover `AuthService.signInWithGoogle`: its

@@ -69,6 +69,10 @@ covers CI-specific ones.
   mechanism is deferred unless the smoke jobs prove flaky enough to need it.
 - **iOS smoke runner**: `macos-latest`. The static `ios/Flutter/` templates
   must be tracked in git — see `mobile/AGENTS.md` platform notes. The job
-  explicitly resolves SwiftPM packages before `flutter test` because cold
-  runners otherwise spend Flutter's one-minute Xcode build-settings timeout
-  fetching the package graph.
+  boots the iOS simulator in parallel with setup, caches Xcode `DerivedData`
+  and SwiftPM (`~/Library/Caches/org.swift.swiftpm`), explicitly resolves
+  SwiftPM packages before `flutter test` (cold runners otherwise spend
+  Flutter's one-minute Xcode build-settings timeout fetching the package
+  graph), and runs `integration_test/all_tests.dart` (with a 25-minute step
+  timeout) so Flutter performs a single Xcode build and `simctl` launch
+  rather than one per `*_test.dart` file.
