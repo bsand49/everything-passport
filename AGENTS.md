@@ -144,18 +144,18 @@ independently for mobile builds.
   Firebase Storage prefixes, update `firestore.rules`/`storage.rules` in the
   same change and extend the emulator tests in `tests/rules/`. Prefer
   owner-scoped paths containing the user's UID and keep the admin-only secure
-  default for anything not explicitly scoped. Run the rules tests with
+  default for anything not explicitly scoped. Run the rules tests (requires
+  JDK 25+ for `firebase-tools` v16+ emulators) with
   `npx firebase emulators:exec --only firestore,storage --project
   demo-everything-passport 'npm --prefix tests/rules test'` and validate
   deployability with `npx firebase deploy --dry-run`.
 - **npm overrides**: the root and `tests/rules` `package.json` files use npm
-  `overrides` to force patched transitive dependencies (`uuid`, `glob`,
-  `@opentelemetry/core`, `@grpc/grpc-js`) past `firebase-tools`/`firebase`
-  version constraints. When bumping those packages, re-run `npm audit` in
-  both directories and remove any override that upstream has made
-  unnecessary. Workflows that need the Firebase CLI must use the locked
-  toolchain (`npm ci` at the repo root) rather than a global install — see
-  `.github/AGENTS.md`.
+  `overrides` to force patched transitive dependencies (`glob`,
+  `@grpc/grpc-js`) past `firebase-tools`/`firebase` version constraints. When
+  bumping those packages, re-run `npm audit` in both directories and remove
+  any override that upstream has made unnecessary. Workflows that need the
+  Firebase CLI must use the locked toolchain (`npm ci` at the repo root)
+  rather than a global install — see `.github/AGENTS.md`.
 - **Follow-ups**: work deferred during review or implementation must be
   recorded in the PR description's follow-ups section (and promoted to a
   tracking issue or `CHANGELOG.md` note if it outlives the PR) — don't let it

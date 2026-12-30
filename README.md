@@ -21,8 +21,9 @@ feature list.
 
 ## Prerequisites
 
-- **Node.js/npm** for the repository-level Lefthook install and the
-  `tests/rules` Firebase emulator suite
+- **Node.js/npm** and **JDK 25+** for the repository-level Lefthook install
+  and the `tests/rules` Firebase emulator suite (`firebase-tools` v16+
+  requires Java 25 for emulators)
 - **Firebase CLI** and **FlutterFire CLI** for Firebase configuration:
 
   ```bash
@@ -34,9 +35,9 @@ Mobile toolchain requirements (Flutter/Dart SDK, JDK, Android Studio, Xcode)
 are listed in [mobile/README.md](./mobile/README.md#prerequisites).
 
 The root and `tests/rules` `package.json` files use npm `overrides` to pin
-patched transitive dependencies (`uuid`, `glob`, `@opentelemetry/core`, and
-`@grpc/grpc-js`) that `firebase-tools`/`firebase` version constraints
-currently block. See `AGENTS.md` for when these overrides can be revisited.
+patched transitive dependencies (`glob` and `@grpc/grpc-js`) that
+`firebase-tools`/`firebase` version constraints currently block. See
+`AGENTS.md` for when these overrides can be revisited.
 
 ## Getting Started
 
